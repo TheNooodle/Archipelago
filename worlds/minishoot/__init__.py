@@ -7,6 +7,7 @@ from .pool import MinishootPool
 from .rules import simple_parse
 from .items import MinishootItemData, item_name_to_id, item_table
 from .locations import location_name_to_id, location_table
+from .events import event_name_to_id, event_table
 from .regions import region_table
 from .transitions import transition_table
 from .dungeons import dungeon_reward_location_mapping, get_dungeon_for_item, get_dungeons
@@ -43,12 +44,13 @@ class MinishootWorld(World):
     options_dataclass = MinishootOptions
 
     item_name_to_id = item_name_to_id
-    location_name_to_id = location_name_to_id
+    # Event locations are addressable so the client can report event achievements as checks.
+    location_name_to_id = {**location_name_to_id, **event_name_to_id}
 
     # This version is checked in the client to ensure that the client and the server are on the same page feature-wise.
     # The client will throw an error to the player if the server is on a different version.
     # This is to avoid issues where a player would use a client with a different version than the APWorld.
-    ap_world_version = "0.6.0"
+    ap_world_version = "0.7.0"
 
     def create_item(self, name: str) -> MinishootItem:
         if name not in item_table:
@@ -94,11 +96,7 @@ class MinishootWorld(World):
 
             region.add_exits(exits)
 
-        normal_ending_victory_location = self.multiworld.get_location("Dungeon 5 - Beat the boss", self.player)
-        normal_ending_victory_location.place_locked_item(MinishootItem("Normal Ending Victory", ItemClassification.progression, None, self.player))
-
-        true_ending_victory_location = self.multiworld.get_location("Snow - Beat the Unchosen", self.player)
-        true_ending_victory_location.place_locked_item(MinishootItem("True Ending Victory", ItemClassification.progression, None, self.player))
+        self.create_event_locations()
 
         if self.options.completion_goals == "spirit_tower":
             spirit_tower_victory_location = self.multiworld.get_location("Spirit Tower - Item", self.player)
@@ -106,13 +104,25 @@ class MinishootWorld(World):
 
         self.multiworld.completion_condition[self.player] = lambda state: self.completion_condition(state)
     
+    def create_event_locations(self) -> None:
+        # Events represent in-game achievements (bosses killed, towers cleared, endings reached)
+        # which the logic can then depend on.
+        for event_data in event_table.values():
+            region = self.multiworld.get_region(event_data.region, self.player)
+            event_location = MinishootLocation(self.player, event_data.name, event_name_to_id[event_data.name], region)
+            event_location.place_locked_item(self.create_event(event_data.name))
+            region.locations.append(event_location)
+
+    def create_event(self, name: str) -> MinishootItem:
+        return MinishootItem(name, ItemClassification.progression, None, self.player)
+
     def completion_condition(self, state: CollectionState) -> bool:
         if self.options.completion_goals == "dungeon_5":
-            return state.has("Normal Ending Victory", self.player)
+            return state.has("Dungeon 5 boss beaten", self.player)
         elif self.options.completion_goals == "snow":
-            return state.has("True Ending Victory", self.player)
+            return state.has("Unchosen beaten at Snow", self.player)
         elif self.options.completion_goals == "dungeon_5_and_snow":
-            return state.has("Normal Ending Victory", self.player) and state.has("True Ending Victory", self.player)
+            return state.has("Dungeon 5 boss beaten", self.player) and state.has("Unchosen beaten at Snow", self.player)
         elif self.options.completion_goals == "spirit_tower":
             return state.has("Golden Crystal Heart", self.player)
         else:
@@ -265,6 +275,11 @@ class MinishootWorld(World):
             location = self.multiworld.get_location(location_name, player)
             set_rule(location,
                 lambda state, rule=data.logic_rule: simple_parse(rule, state, self)
+            )
+
+        for event_data in event_table.values():
+            set_rule(self.multiworld.get_location(event_data.name, player),
+                lambda state, rule=event_data.logic_rule: simple_parse(rule, state, self)
             )
             
 

@@ -14,6 +14,7 @@ Boost,Progression,Default,1,
 Boss Key (Dungeon 1),Progression,Dungeon Big Key,1,
 Boss Key (Dungeon 2),Progression,Dungeon Big Key,1,Dungeon2BossKey
 Boss Key (Dungeon 3),Progression,Dungeon Big Key,1,Dungeon3BossKey
+Bush Merchant,Progression,Merchant NPC,1,
 Clean Surf,Progression,Default,0,
 Compass,Filler,Default,1,
 Crystal Bullet,Helpful,Default,1,
@@ -34,6 +35,7 @@ Family Child,Progression,Town NPC,1,Familly3
 Family Parent 1,Progression,Town NPC,1,Familly1
 Family Parent 2,Progression,Town NPC,1,Familly2
 Flameshot,Progression,Default,0,
+Frogger Merchant,Progression,Merchant NPC,1,
 Golden Crystal Heart,Progression,Goal,0,
 Golden Surf,Progression,Default,0,
 Green Map,Filler,Default,1,
@@ -42,6 +44,7 @@ HP Crystal Shard,Helpful,Default,28,
 Idol of protection,Helpful,Default,1,PickupModuleIdolBomb!!! Sprite
 Idol of spirits,Helpful,Default,1,PickupModuleIdolAlly
 Idol of time,Helpful,Default,1,PickupModuleIdolSlow
+Jar Merchant,Progression,Merchant NPC,1,
 Junkyard Map,Filler,Default,1,MapPickupJunkyard
 Lucky Heart,Helpful,Default,1,PickupModuleHpDrop
 Merchant,Progression,Town NPC,1,
@@ -57,6 +60,7 @@ Progressive Dash,Progression,Default,0,
 Progressive Power of protection,Progression,Default,0,
 Progressive Power of spirits,Helpful,Default,0,
 Progressive Power of time,Helpful,Default,0,
+Progressive Wallet,Progression,Default,0,
 Restoration Enhancer,Helpful,Default,1,
 Scarab,Token,Scarab,18,
 Scarab Collector,Progression,Town NPC,1,

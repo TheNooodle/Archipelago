@@ -5,6 +5,7 @@ from Options import DefaultOnToggle, Range, Toggle, Choice, PerGameCommonOptions
 class ShuffleNpcs(Toggle):
     """
     Randomizes the freeable NPCs in the world, making them obtainable from any source.
+    This only affects the NPCs in town. For the 3 merchants outside of town, see "Shuffle Merchants".
     """
     internal_name = "shuffle_npcs"
     display_name = "Shuffle NPCs"
@@ -43,6 +44,33 @@ class ShuffleBossKeys(Toggle):
     """
     internal_name = "shuffle_boss_keys"
     display_name = "Shuffle Boss Keys"
+
+class ShuffleMerchants(Toggle):
+    """
+    Randomizes the 3 merchants that are not in town.
+    Each shop has an additional location, and the corresponding merchant must be "obtained" in order
+    to use the shop.
+    """
+    internal_name = "shuffle_merchants"
+    display_name = "Shuffle Merchants"
+
+class ShopMode(Choice):
+    """
+    Set how the shops in the game works.
+    Bounties : Each merchant have a bounty. Fulfilling this bounty allows you to obtain the items for free.
+               In this mode, the Academician can convert your super crystals into XP shards.
+               The conversion rate depends on the number of Ancient Table you have.
+    Wallets : Restrict the maximum number of number crystal to 10. Two progressive wallets can be obtained
+              from the pool to raise this number to 50 and 500. Standard enemies can now randomly
+              drop super crystals.
+    Legacy : No changes are made to shops. Every item for sale logically requires the same conditions
+             to beat Dungeon 5 (only in-logic, the items are available for sale just like in the vanilla game).
+    """
+    internal_name = "shop_mode"
+    display_name = "Shop Mode"
+    option_bounties = 0
+    option_wallets = 1
+    option_legacy = 2
 
 class AddTrapItems(Toggle):
     """
