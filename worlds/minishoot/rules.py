@@ -74,9 +74,13 @@ def simple_parse(expression: str, state: CollectionState, world) -> bool:
     options = world.options
 
     def can_obtain_super_crystals(state: CollectionState, options: MinishootOptions) -> bool:
-        # @TODO: temporary
-        return True
-        # return can_use_springboards(state, options) and can_fight(state, options, 5) and can_dash(state, options) and can_destroy_walls(state, options) and can_light_torches(state, options) and can_surf(state, options, "normal") and can_surf(state, options, "soiled") and can_surf(state, options, "dungeon") and can_surf(state, options, "gold")
+        return can_use_springboards(state, options) and can_fight(state, options, 5) and can_dash(state, options) and can_destroy_walls(state, options) and can_light_torches(state, options) and can_surf(state, options, "normal") and can_surf(state, options, "soiled") and can_surf(state, options, "dungeon") and can_surf(state, options, "gold")
+
+    def can_buy_from(state: CollectionState, options: MinishootOptions, merchant: str) -> bool:
+        if options.shop_mode == "bounties":
+            return state.has(world.merchant_bounties[merchant], player)
+        # @TODO: temporary, wallets mode currently behaves like legacy
+        return can_obtain_super_crystals(state, options)
 
     def can_fight(state: CollectionState, options: MinishootOptions, level: int = 1) -> bool:
         if not options.ignore_cannon_level_requirements:
@@ -206,11 +210,11 @@ def simple_parse(expression: str, state: CollectionState, world) -> bool:
         'can_buy_from_scarab_collector_4': lambda state: can_buy_from_scarab_collector(state, options, 4),
         'can_buy_from_scarab_collector_5': lambda state: can_buy_from_scarab_collector(state, options, 5),
         'can_buy_from_scarab_collector_6': lambda state: can_buy_from_scarab_collector(state, options, 6),
-        'can_buy_from_blacksmith': lambda state, arg: can_obtain_super_crystals(state, options),
-        'can_buy_from_bush_merchant': lambda state, arg: can_obtain_super_crystals(state, options),
-        'can_buy_from_frogger_merchant': lambda state, arg: can_obtain_super_crystals(state, options),
-        'can_buy_from_jar_merchant': lambda state, arg: can_obtain_super_crystals(state, options),
-        'can_buy_from_town_merchant': lambda state, arg: can_obtain_super_crystals(state, options),
+        'can_buy_from_blacksmith': lambda state, arg: can_buy_from(state, options, blacksmith),
+        'can_buy_from_bush_merchant': lambda state, arg: can_buy_from(state, options, bush_merchant),
+        'can_buy_from_frogger_merchant': lambda state, arg: can_buy_from(state, options, frogger_merchant),
+        'can_buy_from_jar_merchant': lambda state, arg: can_buy_from(state, options, jar_merchant),
+        'can_buy_from_town_merchant': lambda state, arg: can_buy_from(state, options, town_merchant),
         'can_free_scarab_collector': lambda state: state.has(scarab_collector, player),
         'can_light_torches': lambda state: can_light_torches(state, options),
         'can_destroy_plants': lambda state: True,

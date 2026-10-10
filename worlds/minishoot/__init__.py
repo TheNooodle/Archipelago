@@ -1,4 +1,4 @@
-from typing import Any, Dict, List
+from typing import Any, Dict, List, TextIO
 from BaseClasses import CollectionState, Item, ItemClassification, Location, Region, Tutorial
 from Fill import fill_restrictive
 from worlds.generic.Rules import set_rule
@@ -7,7 +7,7 @@ from .pool import MinishootPool
 from .rules import simple_parse
 from .items import MinishootItemData, item_name_to_id, item_table
 from .locations import location_name_to_id, location_table
-from .events import event_name_to_id, event_table
+from .events import event_name_to_id, event_names_by_type, event_table, MinishootEventType
 from .regions import region_table
 from .transitions import transition_table
 from .dungeons import dungeon_reward_location_mapping, get_dungeon_for_item, get_dungeons
@@ -51,6 +51,28 @@ class MinishootWorld(World):
     # The client will throw an error to the player if the server is on a different version.
     # This is to avoid issues where a player would use a client with a different version than the APWorld.
     ap_world_version = "0.7.0"
+
+    def generate_early(self) -> None:
+        # Merchants whose shop is gated behind a bounty in "Bounties" shop mode.
+        # Keys must match the merchant names used in rules.py (can_buy_from_* conditions).
+        merchants = ["Blacksmith", "Bush Merchant", "Frogger Merchant", "Jar Merchant", "Town Merchant"]
+
+        self.merchant_bounties: Dict[str, str] = {}
+        if self.options.shop_mode == "bounties":
+            # Bounties are randomly picked among events that are not completion goals.
+            bounty_candidates = sorted(
+                event_names_by_type[MinishootEventType.Boss] + event_names_by_type[MinishootEventType.Encounter]
+            )
+            bounties = self.random.sample(bounty_candidates, len(merchants))
+            self.random.shuffle(merchants)
+            self.merchant_bounties = dict(zip(merchants, bounties))
+
+    def write_spoiler_header(self, spoiler_handle: TextIO) -> None:
+        # Only the in-game description is shown, as it is what the player reads in the game itself.
+        if self.options.shop_mode == "bounties":
+            spoiler_handle.write("\nMerchant Bounties:\n")
+            for merchant, bounty in sorted(self.merchant_bounties.items()):
+                spoiler_handle.write(f"{merchant}: {event_table[bounty].ingame_description}\n")
 
     def create_item(self, name: str) -> MinishootItem:
         if name not in item_table:
@@ -362,6 +384,8 @@ class MinishootWorld(World):
             "shuffle_small_keys": self.options.shuffle_small_keys.value,
             "shuffle_boss_keys": self.options.shuffle_boss_keys.value,
             "shuffle_merchants": self.options.shuffle_merchants.value,
+            "shop_mode": self.options.shop_mode.value,
+            "merchant_bounties": self.merchant_bounties,
             "add_trap_items": self.options.add_trap_items.value,
             "trap_items_appearance": self.options.trap_items_appearance.value,
             "shop_cost_modifier": self.options.shop_cost_modifier.value,
