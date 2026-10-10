@@ -6,6 +6,7 @@ bard = 'Bard'
 blacksmith = 'Blacksmith'
 blastshot = 'Blastshot'
 boost = 'Boost'
+bush_merchant = 'Bush Merchant'
 d1_boss_key = 'Boss Key (Dungeon 1)'
 d1_reward = 'Dungeon 1 Reward'
 d1_small_key = 'Small Key (Dungeon 1)'
@@ -23,7 +24,9 @@ family_child = 'Family Child'
 family_parent_1 = 'Family Parent 1'
 family_parent_2 = 'Family Parent 2'
 flameshot = 'Flameshot'
-mercant = 'Merchant'
+frogger_merchant = 'Frogger Merchant'
+jar_merchant = 'Jar Merchant'
+town_merchant = 'Town Merchant'
 power_of_protection = "Power of protection"
 progressive_power_of_protection = "Progressive Power of protection"
 primordial_crystal = "Primordial Crystal"
@@ -71,8 +74,9 @@ def simple_parse(expression: str, state: CollectionState, world) -> bool:
     options = world.options
 
     def can_obtain_super_crystals(state: CollectionState, options: MinishootOptions) -> bool:
-        # @TODO: Temporarly set to being able to clear Dungeon 5, as the logic for this is not yet implemented.
-        return can_use_springboards(state, options) and can_fight(state, options, 5) and can_dash(state, options) and can_destroy_walls(state, options) and can_light_torches(state, options) and can_surf(state, options, "normal") and can_surf(state, options, "soiled") and can_surf(state, options, "dungeon") and can_surf(state, options, "gold")
+        # @TODO: temporary
+        return True
+        # return can_use_springboards(state, options) and can_fight(state, options, 5) and can_dash(state, options) and can_destroy_walls(state, options) and can_light_torches(state, options) and can_surf(state, options, "normal") and can_surf(state, options, "soiled") and can_surf(state, options, "dungeon") and can_surf(state, options, "gold")
 
     def can_fight(state: CollectionState, options: MinishootOptions, level: int = 1) -> bool:
         if not options.ignore_cannon_level_requirements:
@@ -168,8 +172,10 @@ def simple_parse(expression: str, state: CollectionState, world) -> bool:
     conditions = {
         'true': lambda state: True,
         'can_free_blacksmith': lambda state: state.has(blacksmith, player),
-        'can_free_mercant': lambda state: state.has(mercant, player),
-        'can_obtain_super_crystals': lambda state, arg: can_obtain_super_crystals(state, options),
+        'can_free_bush_merchant': lambda state: state.has(bush_merchant, player),
+        'can_free_frogger_merchant': lambda state: state.has(frogger_merchant, player),
+        'can_free_jar_merchant': lambda state: state.has(jar_merchant, player),
+        'can_free_town_mercant': lambda state: state.has(town_merchant, player),
         'can_fight': lambda state: can_fight(state, options, 1),
         'can_fight_lvl2': lambda state: can_fight(state, options, 2),
         'can_fight_lvl3': lambda state: can_fight(state, options, 3),
@@ -200,6 +206,11 @@ def simple_parse(expression: str, state: CollectionState, world) -> bool:
         'can_buy_from_scarab_collector_4': lambda state: can_buy_from_scarab_collector(state, options, 4),
         'can_buy_from_scarab_collector_5': lambda state: can_buy_from_scarab_collector(state, options, 5),
         'can_buy_from_scarab_collector_6': lambda state: can_buy_from_scarab_collector(state, options, 6),
+        'can_buy_from_blacksmith': lambda state, arg: can_obtain_super_crystals(state, options),
+        'can_buy_from_bush_merchant': lambda state, arg: can_obtain_super_crystals(state, options),
+        'can_buy_from_frogger_merchant': lambda state, arg: can_obtain_super_crystals(state, options),
+        'can_buy_from_jar_merchant': lambda state, arg: can_obtain_super_crystals(state, options),
+        'can_buy_from_town_merchant': lambda state, arg: can_obtain_super_crystals(state, options),
         'can_free_scarab_collector': lambda state: state.has(scarab_collector, player),
         'can_light_torches': lambda state: can_light_torches(state, options),
         'can_destroy_plants': lambda state: True,

@@ -47,7 +47,6 @@ Idol of time,Helpful,Default,1,PickupModuleIdolSlow
 Jar Merchant,Progression,Merchant NPC,1,
 Junkyard Map,Filler,Default,1,MapPickupJunkyard
 Lucky Heart,Helpful,Default,1,PickupModuleHpDrop
-Merchant,Progression,Town NPC,1,
 Overcharge,Helpful,Default,1,PickupModuleOvercharge
 Power of protection,Progression,Default,1,CavePowerBombLevel0
 Power of spirits,Helpful,Default,1,Temple3PowerAllyLevel0
@@ -78,6 +77,7 @@ Super Crystals x15,Filler,Default,0,
 Supershot,Progression,Default,1,SkillSupershot
 Surf,Progression,Default,1,
 Swamp Map,Filler,Default,1,MapPickupSwamp
+Town Merchant,Progression,Town NPC,1,
 Vengeful Talisman,Helpful,Default,1,PickupModuleRetaliation
 Village Star,Helpful,Default,1,Can be progression if Entrance Rando is a thing
 Void Surf,Progression,Default,0,

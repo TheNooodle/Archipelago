@@ -114,7 +114,9 @@ class MinishootWorld(World):
             region.locations.append(event_location)
 
     def create_event(self, name: str) -> MinishootItem:
-        return MinishootItem(name, ItemClassification.progression, None, self.player)
+        # Event locations are addressable (see location_name_to_id), so the event items need a matching
+        # item code: the archipelago server requires int-addressed locations to hold coded items.
+        return MinishootItem(name, ItemClassification.progression, event_name_to_id[name], self.player)
 
     def completion_condition(self, state: CollectionState) -> bool:
         if self.options.completion_goals == "dungeon_5":
@@ -138,6 +140,8 @@ class MinishootWorld(World):
             randomized_pools.append(MinishootPool.scarab)
         if self.options.shuffle_spirits:
             randomized_pools.append(MinishootPool.spirit)
+        if self.options.shuffle_merchants:
+            randomized_pools.append(MinishootPool.merchant_npc)
 
         return randomized_pools
     
@@ -357,6 +361,7 @@ class MinishootWorld(World):
             "shuffle_xp_shards": self.options.shuffle_xp_shards.value,
             "shuffle_small_keys": self.options.shuffle_small_keys.value,
             "shuffle_boss_keys": self.options.shuffle_boss_keys.value,
+            "shuffle_merchants": self.options.shuffle_merchants.value,
             "add_trap_items": self.options.add_trap_items.value,
             "trap_items_appearance": self.options.trap_items_appearance.value,
             "shop_cost_modifier": self.options.shop_cost_modifier.value,

@@ -11,6 +11,7 @@ class MinishootPool(IntFlag):
     dungeon_big_key = 32
     dungeon_reward = 64
     goal = 128
+    merchant_npc = 256
 
 def get_item_pool(item_name: str) -> MinishootPool:
     item_pool_mapping = {
@@ -23,6 +24,7 @@ def get_item_pool(item_name: str) -> MinishootPool:
         'Dungeon Big Key': MinishootPool.dungeon_big_key,
         'Dungeon Reward': MinishootPool.dungeon_reward,
         'Goal': MinishootPool.goal,
+        'Merchant NPC': MinishootPool.merchant_npc,
     }
 
     if item_name not in item_pool_mapping:

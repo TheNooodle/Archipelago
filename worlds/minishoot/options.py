@@ -282,6 +282,7 @@ class MinishootOptions(PerGameCommonOptions):
     shuffle_xp_shards: ShuffleXpShards
     shuffle_small_keys: ShuffleSmallKeys
     shuffle_boss_keys: ShuffleBossKeys
+    shuffle_merchants: ShuffleMerchants
     add_trap_items: AddTrapItems
     trap_items_appearance: TrapItemsAppearance
     shop_cost_modifier: ShopCostModifier
