@@ -174,8 +174,8 @@ class MinishootWorld(World):
             "Blue Forest Map", # Replaced
             "Desert Map", # Replaced
             "Green Map", # Replaced
-            "Junkyard Map",
-            "Sunken City Map",
+            "Junkyard Map", # Replaced
+            "Sunken City Map", # Replaced
             "Swamp Map",
             "Ancient Astrolabe",
             "Compass",
@@ -223,6 +223,10 @@ class MinishootWorld(World):
                 name = "Blastshot"
             elif item_name == "Green Map":
                 name = "Flameshot"
+        if self.options.shop_mode.value == 1:
+            # Wallet mode
+            if item_name in ["Junkyard Map", "Sunken City Map"]:
+                name = "Progressive Wallet"
 
         # Default behavior: if the item is ignored, we replace it with a filler item. If the item is not ignored, we create it normally.
         if not name:

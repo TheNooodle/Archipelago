@@ -64,6 +64,10 @@ sunken_city_west_island = 'Sunken City - West Island'
 sunken_city_west_torch = 'Sunken City - West torch'
 swamp_south_west_island = 'Swamp - South West Island'
 
+progressive_wallet = "Progressive Wallet"
+no_wallet_threshold = 10
+one_wallet_threshold = 50
+
 # This is a rudimentary implementation of a rule parser for Minishoot logic.
 # Basically, it allows for predicates to be defined in the form of strings, and then evaluated in the context of a given state.
 # Those predicates can be combined using "and" and "or" operators, with "and" having higher precedence.
@@ -73,14 +77,19 @@ def simple_parse(expression: str, state: CollectionState, world) -> bool:
     player = world.player
     options = world.options
 
-    def can_obtain_super_crystals(state: CollectionState, options: MinishootOptions) -> bool:
-        return can_use_springboards(state, options) and can_fight(state, options, 5) and can_dash(state, options) and can_destroy_walls(state, options) and can_light_torches(state, options) and can_surf(state, options, "normal") and can_surf(state, options, "soiled") and can_surf(state, options, "dungeon") and can_surf(state, options, "gold")
-
-    def can_buy_from(state: CollectionState, options: MinishootOptions, merchant: str) -> bool:
+    def can_buy_from(state: CollectionState, options: MinishootOptions, merchant: str, original_price: int) -> bool:
         if options.shop_mode == "bounties":
             return state.has(world.merchant_bounties[merchant], player)
-        # @TODO: temporary, wallets mode currently behaves like legacy
-        return can_obtain_super_crystals(state, options)
+        if options.shop_mode == "wallets":
+            price = original_price * (options.shop_cost_modifier.value / 100)
+            if price <= no_wallet_threshold:
+                return True
+            elif price <= one_wallet_threshold:
+                return state.has(progressive_wallet, player, 1)
+            else:
+                return state.has(progressive_wallet, player, 2)
+
+        return can_use_springboards(state, options) and can_fight(state, options, 5) and can_dash(state, options) and can_destroy_walls(state, options) and can_light_torches(state, options) and can_surf(state, options, "normal") and can_surf(state, options, "soiled") and can_surf(state, options, "dungeon") and can_surf(state, options, "gold")
 
     def can_fight(state: CollectionState, options: MinishootOptions, level: int = 1) -> bool:
         if not options.ignore_cannon_level_requirements:
@@ -210,11 +219,11 @@ def simple_parse(expression: str, state: CollectionState, world) -> bool:
         'can_buy_from_scarab_collector_4': lambda state: can_buy_from_scarab_collector(state, options, 4),
         'can_buy_from_scarab_collector_5': lambda state: can_buy_from_scarab_collector(state, options, 5),
         'can_buy_from_scarab_collector_6': lambda state: can_buy_from_scarab_collector(state, options, 6),
-        'can_buy_from_blacksmith': lambda state, arg: can_buy_from(state, options, blacksmith),
-        'can_buy_from_bush_merchant': lambda state, arg: can_buy_from(state, options, bush_merchant),
-        'can_buy_from_frogger_merchant': lambda state, arg: can_buy_from(state, options, frogger_merchant),
-        'can_buy_from_jar_merchant': lambda state, arg: can_buy_from(state, options, jar_merchant),
-        'can_buy_from_town_merchant': lambda state, arg: can_buy_from(state, options, town_merchant),
+        'can_buy_from_blacksmith': lambda state, arg: can_buy_from(state, options, blacksmith, arg),
+        'can_buy_from_bush_merchant': lambda state, arg: can_buy_from(state, options, bush_merchant, arg),
+        'can_buy_from_frogger_merchant': lambda state, arg: can_buy_from(state, options, frogger_merchant, arg),
+        'can_buy_from_jar_merchant': lambda state, arg: can_buy_from(state, options, jar_merchant, arg),
+        'can_buy_from_town_merchant': lambda state, arg: can_buy_from(state, options, town_merchant, arg),
         'can_free_scarab_collector': lambda state: state.has(scarab_collector, player),
         'can_light_torches': lambda state: can_light_torches(state, options),
         'can_destroy_plants': lambda state: True,

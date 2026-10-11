@@ -21,12 +21,12 @@ Dungeon 4,Dungeon 4,Dungeon 4 - Dungeon reward,,,checked,Dungeon4
 Dungeon 5,"Dungeon 5 - West wing,Dungeon 5 - East wing,Dungeon 5 - Central wing,Dungeon 5 - Boss",Dungeon 5 - Central Item,,,checked,Dungeon5
 Family House Cave,"Family House Cave - House,Family House Cave - Main,Family House Cave - After Jumps,Family House Cave - Drop","Family House Cave - Reunited Family,Family House Cave - Before shortcut,Family House Cave - Sewers,Family House Cave - Hidden Tunnel,Family House Cave - Near tree,Family House Cave - Near button",Family House Cave - House > Town,"Green - Town > Family House, Abyss - Ambush Island > Family House Cave Drop",,Cave
 Forest Grotto,"Forest Grotto - East,Forest Grotto - West",Forest Grotto - After ramp,"Forest Grotto - East > Forest North, Forest Grotto - West > Forest West","Forest - North > Forest Grotto East, Forest - West > Forest Grotto West",,Cave
-Forest Shop,Forest Shop,"Forest Shop - Item for sale 1,Forest Shop - Item for sale 2,Forest Shop - Item for sale 3,Forest Shop - Behind the counter","Forest - Shop > Shop Exterior, Forest - Shop > Shop Race","Forest - Shop Exterior > Shop, Forest Shop Race > Shop",,Cave
+Forest Shop,Forest Shop,"Forest Shop - Item for sale 1,Forest Shop - Item for sale 2,Forest Shop - Item for sale 3,Forest Shop - Front item","Forest - Shop > Shop Exterior, Forest - Shop > Shop Race","Forest - Shop Exterior > Shop, Forest Shop Race > Shop",,Cave
 Forest Shop Race,Forest Shop Race,Forest Shop Race - Reward,Forest Shop Race > Shop,Forest - Shop > Shop Race,,CaveExtra
 Forest Waterways,Forest Waterways,,,,,Cave
 Green Grotto,"Green Grotto,Green Grotto - Drop,Beach Coast Grotto","Green Grotto - Corner,Green Grotto - Before race,Green Grotto - Race Reward,Green Grotto - Drop",Green Grotto > Town,"Green - Town > Green Grotto, Green - To Forest > Green Grotto Drop",,Cave
 Inside the tree,Inside the tree,,,,,Snow
-Jar Shop,Jar Shop,"Jar Shop - Item for sale 1,Jar Shop - Item for sale 2,Jar Shop - Item for sale 3,Jar Shop - Behind the counter",,,,Cave
+Jar Shop,Jar Shop,"Jar Shop - Item for sale 1,Jar Shop - Item for sale 2,Jar Shop - Item for sale 3,Jar Shop - Front item",,,,Cave
 Junkyard East Shack,Junkyard East Shack,Junkyard East Shack - Item,,,,Cave
 Junkyard Waterways,"Junkyard Waterways - East,Junkyard Waterways - West",,,,,Cave
 Junkyard West Shack,Junkyard West Shack,Junkyard West Shack - Item,,,,Cave
@@ -44,7 +44,7 @@ Sunken City Race,Sunken City Race,Sunken City Race - Reward,,,,CaveExtra
 Sunken Temple,"Sunken Temple - Entrance,Sunken Temple - South,Sunken Temple - West,Sunken Temple - East,Sunken Temple - North","Sunken Temple - Entrance,Sunken Temple - South West tunnel,Sunken Temple - Secret tunnel,Sunken Temple - Under the lilypad,Sunken Temple - Boss reward",,,checked,Temple3
 Swamp Jumps Grotto,"Swamp Jumps Grotto North,Swamp Jumps Grotto South,Swamp Jumps Grotto Drop",Swamp Jumps Grotto - Drop,"Swamp Jumps Grotto - South > Swamp South West Island, Swamp Jumps Grotto - North > Swamp Before Big Enemy","Swamp - Before Big Enemy > Swamp Jumps Grotto North, Swamp - South West Island > Swamp Jumps Grotto South",,CaveExtra
 Swamp Race,Swamp Race,Swamp Race - Reward,,,,CaveExtra
-Swamp Shop,Swamp Shop,"Swamp Shop - Item for sale 1,Swamp Shop - Item for sale 2,Swamp Shop - Item for sale 3,Swamp Shop - Extra,Swamp Shop - Behind the counter",,,,Cave
+Swamp Shop,Swamp Shop,"Swamp Shop - Item for sale 1,Swamp Shop - Item for sale 2,Swamp Shop - Item for sale 3,Swamp Shop - Extra,Swamp Shop - Front item",,,,Cave
 Swamp Tower,Swamp Tower,Swamp Tower - Top of tower,Swamp Tower > Tower Exterior,Swamp - Tower Exterior > Swamp Tower,checked,Tower
 Town Pillars Grotto,Town Pillars Grotto,Town Pillars Grotto - Reward,Town Pillars Grotto > Town Pillars,Green - Town Pillars > Town Pillars Grotto,,Cave
 Zelda 1 Grotto,Zelda 1 Grotto,Zelda 1 Grotto - Behind the closed doors,Zelda 1 Grotto > Town,Green - Town > Zelda 1 Grotto,,Cave
