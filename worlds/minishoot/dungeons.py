@@ -9,9 +9,9 @@ dungeon_reward_location_mapping: Dict[str, str] = {
 }
 
 dungeon_item_mapping: Dict[str, List[str]] = {
-    "Dungeon 1": ["Small Key (Dungeon 1)", "Boss Key (Dungeon 1)"],
-    "Dungeon 2": ["Small Key (Dungeon 2)", "Boss Key (Dungeon 2)"],
-    "Dungeon 3": ["Small Key (Dungeon 3)", "Boss Key (Dungeon 3)"],
+    "Dungeon 1": ["Small Key (Dungeon 1)", "Small Keyring (Dungeon 1)", "Boss Key (Dungeon 1)"],
+    "Dungeon 2": ["Small Key (Dungeon 2)", "Small Keyring (Dungeon 2)", "Boss Key (Dungeon 2)"],
+    "Dungeon 3": ["Small Key (Dungeon 3)", "Small Keyring (Dungeon 3)", "Boss Key (Dungeon 3)"],
 }
 
 def get_dungeons() -> List[str]:

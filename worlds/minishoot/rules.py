@@ -8,12 +8,15 @@ blastshot = 'Blastshot'
 boost = 'Boost'
 bush_merchant = 'Bush Merchant'
 d1_boss_key = 'Boss Key (Dungeon 1)'
+d1_keyring = 'Small Keyring (Dungeon 1)'
 d1_reward = 'Dungeon 1 Reward'
 d1_small_key = 'Small Key (Dungeon 1)'
 d2_boss_key = 'Boss Key (Dungeon 2)'
+d2_keyring = 'Small Keyring (Dungeon 2)'
 d2_reward = 'Dungeon 2 Reward'
 d2_small_key = 'Small Key (Dungeon 2)'
 d3_boss_key = 'Boss Key (Dungeon 3)'
+d3_keyring = 'Small Keyring (Dungeon 3)'
 d3_reward = 'Dungeon 3 Reward'
 d3_small_key = 'Small Key (Dungeon 3)'
 d4_reward = 'Dungeon 4 Reward'
@@ -182,6 +185,9 @@ def simple_parse(expression: str, state: CollectionState, world) -> bool:
             return state.has(blastshot, player)
         return state.has(supershot, player)
 
+    def have_dungeon_keys(state: CollectionState, key_name: str, keyring_name: str, count: int) -> bool:
+        return state.has(key_name, player, count) or state.has(keyring_name, player)
+
     conditions = {
         'true': lambda state: True,
         'can_free_blacksmith': lambda state: state.has(blacksmith, player),
@@ -205,12 +211,12 @@ def simple_parse(expression: str, state: CollectionState, world) -> bool:
         'can_boost': lambda state: can_boost(state, options),
         'can_destroy_bushes': lambda state: True,
         'can_destroy_ruins': lambda state: True,
-        'have_d1_keys': lambda state, arg: state.has(d1_small_key, player, arg),
+        'have_d1_keys': lambda state, arg: have_dungeon_keys(state, d1_small_key, d1_keyring, arg),
         'have_d1_boss_key': lambda state: state.has(d1_boss_key, player),
         'can_destroy_rocks': lambda state: can_destroy_walls(state, options),
         'can_destroy_pots': lambda state: True,
         'can_destroy_crystals': lambda state: True,
-        'have_d2_keys': lambda state, arg: state.has(d2_small_key, player, arg),
+        'have_d2_keys': lambda state, arg: have_dungeon_keys(state, d2_small_key, d2_keyring, arg),
         'have_d2_boss_key': lambda state: state.has(d2_boss_key, player),
         'can_destroy_walls': lambda state: can_destroy_walls(state, options),
         'can_buy_from_scarab_collector_1': lambda state: can_buy_from_scarab_collector(state, options, 1),
@@ -229,7 +235,7 @@ def simple_parse(expression: str, state: CollectionState, world) -> bool:
         'can_destroy_plants': lambda state: True,
         'can_destroy_coconuts': lambda state: True,
         'can_destroy_shells': lambda state: True,
-        'have_d3_keys': lambda state, arg: state.has(d3_small_key, player, arg),
+        'have_d3_keys': lambda state, arg: have_dungeon_keys(state, d3_small_key, d3_keyring, arg),
         'have_d3_boss_key': lambda state: state.has(d3_boss_key, player),
         'can_light_all_scarab_temple_torches': lambda state: can_surf(state, options, "normal") and can_light_torches(state, options) and can_destroy_walls(state, options) and can_fight(state, options, 4),
         'can_dodge_purple_bullets': lambda state: can_dash(state, options) and can_spirit_dash(state, options),

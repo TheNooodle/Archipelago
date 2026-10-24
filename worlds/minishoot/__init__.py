@@ -253,6 +253,16 @@ class MinishootWorld(World):
                 quantity -= 1 # The plugin will add the first cannon level automatically.
             if item_name == "Explorer" and self.options.completion_goals == "spirit_tower":
                 quantity -= 1 # We remove the Explorer to make room for the Golden Crystal Heart.
+            if self.options.use_keyrings and data.pool == MinishootPool.dungeon_small_key:
+                if "Keyring" in item_name:
+                    # One keyring per dungeon.
+                    quantity = 1
+                else:
+                    # Replace the dungeon small keys with filler items. The last key of each dungeon is
+                    # compensated by the keyring, which is added to the pool separately.
+                    for _ in range(quantity - 1):
+                        minishoot_items.append(self.try_create_item(self.get_filler_item_name()))
+                    continue
             for i in range(0, quantity):
                 # For dungeon rewards, place them in the vanilla locations.
                 if data.pool == MinishootPool.dungeon_reward:
@@ -387,6 +397,7 @@ class MinishootWorld(World):
             "shuffle_xp_shards": self.options.shuffle_xp_shards.value,
             "shuffle_small_keys": self.options.shuffle_small_keys.value,
             "shuffle_boss_keys": self.options.shuffle_boss_keys.value,
+            "use_keyrings": self.options.use_keyrings.value,
             "shuffle_merchants": self.options.shuffle_merchants.value,
             "shop_mode": self.options.shop_mode.value,
             "merchant_bounties": self.merchant_bounties,
