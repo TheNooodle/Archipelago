@@ -49,7 +49,7 @@ class UseKeyrings(Toggle):
     """
     Replaces the small keys of each dungeon with a single keyring that gives all the keys of that dungeon.
     The keyrings follow the "Shuffle Small Keys" option : locked in their dungeon if keys are not shuffled,
-    randomized in the world otherwise.
+    placed elsewhere otherwise.
     """
     internal_name = "use_keyrings"
     display_name = "Use Keyrings"
@@ -67,11 +67,9 @@ class ShopMode(Choice):
     """
     Set how the shops in the game works.
     Bounties : Each merchant have a bounty. Fulfilling this bounty allows you to obtain the items for free.
-               In this mode, the Academician can convert your super crystals into XP shards.
-               The conversion rate depends on the number of Ancient Table you have.
     Wallets : Restrict the maximum number of number crystal to 10. Two progressive wallets can be obtained
-              from the pool to raise this number to 50 and 500. Standard enemies can now randomly
-              drop super crystals.
+              from the pool, first to raise the cap to 50, and then to remove the cap entirely.
+              Standard enemies can now randomly drop super crystals.
     Legacy : No changes are made to shops. Every item for sale logically requires the same conditions
              to beat Dungeon 5 (only in-logic, the items are available for sale just like in the vanilla game).
     Note that in Bounties and Wallets modes, the Academician will be able to trade XP Crystals in exchange of
