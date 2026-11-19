@@ -74,6 +74,8 @@ class ShopMode(Choice):
               drop super crystals.
     Legacy : No changes are made to shops. Every item for sale logically requires the same conditions
              to beat Dungeon 5 (only in-logic, the items are available for sale just like in the vanilla game).
+    Note that in Bounties and Wallets modes, the Academician will be able to trade XP Crystals in exchange of
+    super crystals. The exchange rate depends on the number of Ancient Tablets collected.
     """
     internal_name = "shop_mode"
     display_name = "Shop Mode"
