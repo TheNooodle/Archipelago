@@ -43,7 +43,10 @@ class MinishootWorld(World):
     options: MinishootOptions
     options_dataclass = MinishootOptions
 
-    item_name_to_id = item_name_to_id
+    # Event items are addressable (see create_event), so their IDs must be in the world's item_name_to_id:
+    # the games package (and thus the server's "X sent Y to Z" logs and the clients' item names) is built
+    # from this table only. Without it, collecting an event shows "Unknown item (ID:...)" (see MultiServer.py).
+    item_name_to_id = {**item_name_to_id, **event_name_to_id}
     # Event locations are addressable so the client can report event achievements as checks.
     location_name_to_id = {**location_name_to_id, **event_name_to_id}
 
@@ -75,6 +78,9 @@ class MinishootWorld(World):
                 spoiler_handle.write(f"{merchant}: {event_table[bounty].ingame_description}\n")
 
     def create_item(self, name: str) -> MinishootItem:
+        # Events are in the world's item_name_to_id (see above), so create_item must handle them too.
+        if name in event_table:
+            return self.create_event(name)
         if name not in item_table:
             raise ValueError(f"Could not find item {name} in item table")
         item_data = item_table[name]
@@ -176,10 +182,10 @@ class MinishootWorld(World):
             "Green Map", # Replaced
             "Junkyard Map", # Replaced
             "Sunken City Map", # Replaced
-            "Swamp Map",
+            "Swamp Map", # Replaced
             "Ancient Astrolabe",
             "Compass",
-            "Explorer" # Replaced
+            "Explorer"
         ]
 
     def get_fallback_items(self) -> List[str]:
@@ -251,8 +257,8 @@ class MinishootWorld(World):
             quantity = data.quantity_in_item_pool
             if item_name == "Progressive Cannon":
                 quantity -= 1 # The plugin will add the first cannon level automatically.
-            if item_name == "Explorer" and self.options.completion_goals == "spirit_tower":
-                quantity -= 1 # We remove the Explorer to make room for the Golden Crystal Heart.
+            if item_name == "Swamp Map" and self.options.completion_goals == "spirit_tower":
+                quantity -= 1 # We remove the Swamp Map to make room for the Golden Crystal Heart.
             if self.options.use_keyrings and data.pool == MinishootPool.dungeon_small_key:
                 if "Keyring" in item_name:
                     # One keyring per dungeon.
