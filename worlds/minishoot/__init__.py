@@ -43,9 +43,7 @@ class MinishootWorld(World):
     options: MinishootOptions
     options_dataclass = MinishootOptions
 
-    # Event items are addressable (see create_event), so their IDs must be in the world's item_name_to_id:
-    # the games package (and thus the server's "X sent Y to Z" logs and the clients' item names) is built
-    # from this table only. Without it, collecting an event shows "Unknown item (ID:...)" (see MultiServer.py).
+    # Event items are addressable (see create_event), so their IDs must be in the world's item_name_to_id.
     item_name_to_id = {**item_name_to_id, **event_name_to_id}
     # Event locations are addressable so the client can report event achievements as checks.
     location_name_to_id = {**location_name_to_id, **event_name_to_id}
@@ -133,8 +131,7 @@ class MinishootWorld(World):
         self.multiworld.completion_condition[self.player] = lambda state: self.completion_condition(state)
     
     def create_event_locations(self) -> None:
-        # Events represent in-game achievements (bosses killed, towers cleared, endings reached)
-        # which the logic can then depend on.
+        # Events represent in-game achievements (boss defeated for example) which the logic can then depend on.
         for event_data in event_table.values():
             region = self.multiworld.get_region(event_data.region, self.player)
             event_location = MinishootLocation(self.player, event_data.name, event_name_to_id[event_data.name], region)
@@ -142,7 +139,7 @@ class MinishootWorld(World):
             region.locations.append(event_location)
 
     def create_event(self, name: str) -> MinishootItem:
-        # Event locations are addressable (see location_name_to_id), so the event items need a matching
+        # Event locations are addressable (see location_name_to_id), so the event "items" need a matching
         # item code: the archipelago server requires int-addressed locations to hold coded items.
         return MinishootItem(name, ItemClassification.progression, event_name_to_id[name], self.player)
 
@@ -384,11 +381,28 @@ class MinishootWorld(World):
                 allow_partial=False,
                 name="Minishoot Dungeon Pre-fill",
             )
-            
-        # Stolen from OOT APWorld : Locations which are not sendable must be converted to events
+
+    def generate_basic(self) -> None:
+        # Locations from pools that are not randomized hold their vanilla item and are never
+        # sendable : convert them to events so that logic treats their items as in-logic once
+        # the location is reachable. This must happen during generate_basic (not pre_fill) so
+        # that the Archipelago Universal Tracker, which only replays generation steps up to
+        # generate_basic when regenerating the world from a yaml, sees the same layout.
         for loc in self.get_locations():
             if loc.address is not None and not loc.show_in_spoiler:
                 loc.address = None
+
+    def interpret_slot_data(self, slot_data: Dict[str, Any]) -> None:
+        # merchant_bounties is randomized per seed in generate_early.
+        # When the Universal Tracker regenerates the world from the yaml with a different seed, the
+        # regenerated mapping would not match the one actually used to fill the multiworld.
+        # Sync it back from the slot data so the shop rules evaluate the same bounty items.
+        # Returns None : no world regeneration is needed, the can_buy_from rules read
+        # merchant_bounties lazily at rule-evaluation time.
+        bounties = slot_data.get("merchant_bounties")
+        if bounties:
+            self.merchant_bounties = dict(bounties)
+        return None
 
     def post_fill(self) -> None:
         # Fill the remaining locations with filler items.
