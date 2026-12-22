@@ -214,7 +214,7 @@ class MinishootWorld(World):
             if item_name == "Surf":
                 name = "Clean Surf"
             elif item_name == "Abyss Map":
-                name = "Blue Surf"
+                name = "Spirit Surf"
             elif item_name == "Beach Map":
                 name = "Dirty Surf"
             elif item_name == "Blue Forest Map":
@@ -256,13 +256,13 @@ class MinishootWorld(World):
                 quantity -= 1 # The plugin will add the first cannon level automatically.
             if item_name == "Swamp Map" and self.options.completion_goals == "spirit_tower":
                 quantity -= 1 # We remove the Swamp Map to make room for the Golden Crystal Heart.
-            if self.options.use_keyrings and data.pool == MinishootPool.dungeon_small_key:
-                if "Keyring" in item_name:
-                    # One keyring per dungeon.
+            if self.options.use_key_rings and data.pool == MinishootPool.dungeon_small_key:
+                if "Key Ring" in item_name:
+                    # One key ring per dungeon.
                     quantity = 1
                 else:
                     # Replace the dungeon small keys with filler items. The last key of each dungeon is
-                    # compensated by the keyring, which is added to the pool separately.
+                    # compensated by the key ring, which is added to the pool separately.
                     for _ in range(quantity - 1):
                         minishoot_items.append(self.try_create_item(self.get_filler_item_name()))
                     continue
@@ -417,7 +417,7 @@ class MinishootWorld(World):
             "shuffle_xp_shards": self.options.shuffle_xp_shards.value,
             "shuffle_small_keys": self.options.shuffle_small_keys.value,
             "shuffle_boss_keys": self.options.shuffle_boss_keys.value,
-            "use_keyrings": self.options.use_keyrings.value,
+            "use_key_rings": self.options.use_key_rings.value,
             "shuffle_merchants": self.options.shuffle_merchants.value,
             "shop_mode": self.options.shop_mode.value,
             "merchant_bounties": self.merchant_bounties,

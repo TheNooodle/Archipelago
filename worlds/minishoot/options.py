@@ -45,14 +45,14 @@ class ShuffleBossKeys(Toggle):
     internal_name = "shuffle_boss_keys"
     display_name = "Shuffle Boss Keys"
 
-class UseKeyrings(Toggle):
+class UseKeyRings(Toggle):
     """
-    Replaces the small keys of each dungeon with a single keyring that gives all the keys of that dungeon.
-    The keyrings follow the "Shuffle Small Keys" option : locked in their dungeon if keys are not shuffled,
+    Replaces the small keys of each dungeon with a single key ring that gives all the keys of that dungeon.
+    The key rings follow the "Shuffle Small Keys" option : locked in their dungeon if keys are not shuffled,
     placed elsewhere otherwise.
     """
-    internal_name = "use_keyrings"
-    display_name = "Use Keyrings"
+    internal_name = "use_key_rings"
+    display_name = "Use Key Rings"
 
 class ShuffleMerchants(Toggle):
     """
@@ -291,7 +291,7 @@ class MinishootOptions(PerGameCommonOptions):
     shuffle_xp_shards: ShuffleXpShards
     shuffle_small_keys: ShuffleSmallKeys
     shuffle_boss_keys: ShuffleBossKeys
-    use_keyrings: UseKeyrings
+    use_key_rings: UseKeyRings
     shuffle_merchants: ShuffleMerchants
     shop_mode: ShopMode
     add_trap_items: AddTrapItems
